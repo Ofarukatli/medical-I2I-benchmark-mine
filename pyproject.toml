@@ -5,27 +5,27 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "t1t2converter"
 version = "0.1.0"
-description = "Conversion of MRI images from T1 to T2 relaxation time using deep learning models."
+description = "Flow matching for paired grayscale medical image-to-image translation."
 authors = [
     { name="Andrea Moschetto", email="andreamoschetto99@gmail.com" }
 ]
-requires-python = ">=3.11"
+requires-python = ">=3.12"
 
 dependencies = [
-    "monai>=1.3.2",
-    "monai-generative==0.2.3",
-    "torch>=2.0",
-    "torchvision>=0.20",
-    "matplotlib",
-    "numpy",
-    "pandas",
-    "tqdm",
-    "scikit-image",
-    "pillow>=11.0",
-    "einops",
-    "torchmetrics",
-    "wandb",
+    "torch>=2.4",
+    "matplotlib>=3.8",
+    "numpy>=1.26",
+    "pandas>=2.1",
+    "tqdm>=4.66",
+    "scikit-image>=0.22",
+    "pillow>=10.0",
 ]
+
+[project.optional-dependencies]
+lpips = ["lpips>=0.1.4", "torchvision>=0.19"]
+
+[project.scripts]
+medical-flow = "t1t2converter.flow_cli:main"
 
 [tool.setuptools]
 package-dir = {"" = "src"}
